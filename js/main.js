@@ -1,5 +1,6 @@
 const apiDog = "https://dog.ceo/api/breeds/image/random";
 const apiCat = "https://api.thecatapi.com/v1/images/search";
+const apiMock = "https://jsonplaceholder.typicode.com/posts";
 
 let petsCadastrados = [];
 
@@ -48,18 +49,33 @@ if (document.getElementById("formPet")) {
     const nome = document.getElementById("nome").value;
     const dono = document.getElementById("dono").value;
     const id = petsCadastrados.length + 1;
-    petsCadastrados.push({ id, nome, dono });
-    document.getElementById("msgCadastro").innerText = `Pet ${nome} cadastrado com sucesso! (ID: ${id})`;
-    e.target.reset();
+
+    fetch(apiMock, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, nome, dono })
+    })
+    .then(res => res.json())
+    .then(data => {
+      petsCadastrados.push({ id, nome, dono });
+      document.getElementById("msgCadastro").innerText = `Pet ${nome} cadastrado com sucesso! (ID: ${id})`;
+      e.target.reset();
+    })
+    .catch(err => console.error("Erro:", err));
   });
 }
 
 function deletarPet() {
   const id = parseInt(document.getElementById("petId").value);
   const index = petsCadastrados.findIndex(p => p.id === id);
+
   if (index !== -1) {
-    const pet = petsCadastrados.splice(index, 1)[0];
-    document.getElementById("msgDelete").innerText = `Pet ${pet.nome} deletado com sucesso!`;
+    fetch(`${apiMock}/${id}`, { method: "DELETE" })
+      .then(() => {
+        const pet = petsCadastrados.splice(index, 1)[0];
+        document.getElementById("msgDelete").innerText = `Pet ${pet.nome} deletado com sucesso!`;
+      })
+      .catch(err => console.error("Erro:", err));
   } else {
     document.getElementById("msgDelete").innerText = "ID não encontrado.";
   }
