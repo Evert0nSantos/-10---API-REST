@@ -1,27 +1,47 @@
-# 🐾 Clínica Veterinária Online
+# Clínica Veterinária 
 
-**Aluno:** Seu Nome Completo  
+**Autor:** Everton Gabriel Dos Santos
 
-## 📌 Descrição e Objetivo
-Este projeto simula uma clínica veterinária que cadastra, lista e remove pets.  
-Foi utilizada a **Dog CEO API** para gerar imagens reais de cães, integradas a uma Fake API para simular o CRUD de pets.
+---
 
-## 🚀 Tecnologias
-- HTML5
-- CSS3
-- JavaScript (Fetch API)
-- [Dog CEO API](https://dog.ceo/dog-api/)
-- [MyFakeAPI](https://myfakeapi.com/)
+##  Descrição e Objetivo
 
-## 🔗 Endpoints utilizados
+Este projeto simula o fluxo de uma clínica veterinária, permitindo listar, cadastrar e deletar pets. O objetivo é praticar o consumo de APIs REST públicas, destacando a utilização da:
 
-| Página          | Tipo Requisição | Endpoint                          |
-|-----------------|-----------------|-----------------------------------|
-| index.html      | GET             | /api/breeds/image/random          |
-| cadastrar.html  | POST            | /api/cars/ (simulado como pets)   |
-| deletar.html    | DELETE          | /api/cars/:id (simulado como pets)|
+* Dog CEO API → responsável por fornecer imagens aleatórias de cães.
+* ApiCat → responsável por fornecer imagens aleatórias de gatos.
+* MyFakeAPI → utilizada como mock para simular operações de cadastro e exclusão de pets 
 
-## 📚 Créditos
-- [Dog CEO API](https://dog.ceo/dog-api/)
-- [MyFakeAPI](https://myfakeapi.com/)
-- [Documentação Fetch API](https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API)
+
+---
+
+## Tecnologias Utilizadas
+
+* HTML5
+* CSS3
+* JavaScript 
+* Dog CEO API
+* ApiCat
+* MyFakeAPI
+
+---
+
+##  Tabela de Requisições
+
+| Página             | Tipo Requisição | Endpoint                   |
+| ------------------ | --------------- | -------------------------- |
+| **index.html**     | GET             | `/api/breeds/image/random` |
+| **cadastrar.html** | POST            | `/api/cars/`               |
+| **deletar.html**   | DELETE          | `/api/cars/:id`            |
+
+## Créditos
+
+* Dog CEO API
+* ApiCat
+* MyFakeAPI
+* MDN Web Docs — Fetch API
+* ChatGPT
+* W3Schools
+   
+
+---
